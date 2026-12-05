@@ -1,0 +1,28 @@
+Dataset: Trad et al. (GitHub), 9987 QR codes 69x69, phishing 4982, benign 5005
+Decoded: 9795 of 9987; re-encoded pixel-identical: 9795 (98.1%) -> the image is a deterministic function of the URL string
+Duplicate URLs: 0 rows (0 distinct), conflicting labels: 0
+URL length (characters) by class:
+           count  mean   50%   min    max
+label                                    
+benign    4929.0  36.7  34.0  14.0  204.0
+phishing  4866.0  91.2  68.0   9.0  425.0
+Mann-Whitney p = 0.00e+00
+Analysis set (decoded, one row per URL): 9795
+
+=== AUC, 5-fold stratified CV x 3 repeats (mean ± SD) ===
+Pixels (XGBoost on 69x69, as in the original paper): 0.914 ± 0.001
+URL length only (logistic): 0.821 ± 0.001
+URL length only (XGBoost, non-linear): 0.830 ± 0.000
+URL length predicted from pixels: R2 = 0.990, median absolute error = 0.2 characters
+Spearman correlation between the pixel model score and URL length: 0.726
+Pixel model AUC within 5-character length bins (weighted mean over 27 bins): 0.833
+Length-matched subset: 4530 URLs (2265 per class, identical length distributions)
+  pixels (XGBoost): 0.796 ± 0.002
+  URL length only: 0.480 ± 0.007  (0.5 expected by construction)
+Simple lexical cues (www. prefix share; mean counts of slashes, digits, dots; share with ?, = or &):
+            www  slashes  digits   dots  query
+benign    0.627    2.377   1.558  2.613  0.045
+phishing  0.282    3.604  14.747  3.953  0.381
+  five lexical cues (logistic) on the length-matched subset: 0.689 ± 0.001
+
+numpy 2.5.3, opencv 5.0.0, run 2026-12-04 23:14

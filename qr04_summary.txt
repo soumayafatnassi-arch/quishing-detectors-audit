@@ -1,0 +1,61 @@
+QR04 on 9795 decoded, unique URLs (phishing 4866, benign 4929)
+External codes decoded with a valid grid: 987
+
+=== Reference set, one stratified 5-fold split (as QR02): pooled out-of-fold AUC [95% bootstrap CI] ===
+pixels, XGBoost: 0.915 [0.910, 0.920]
+URL length, logistic: 0.820 [0.812, 0.828]
+URL text, character n-grams: 0.992 [0.990, 0.993]
+difference pixels - length: +0.095 [+0.088, +0.102], bootstrap p = 0.0005
+difference URL text - pixels: +0.077 [+0.072, +0.082], bootstrap p = 0.0005
+
+=== Mechanism (version 13-L module map) ===
+modules: 4761; function patterns 505; header + first 8 characters 88 (1.8% of the code); character-count field 24
+URL length predicted from the character-count field (+ function modules) only: R2 = 0.963, median abs. error 0.6
+URL length predicted from all modules except the character-count field: R2 = 0.989, median abs. error 0.2
+share of total gain in the header + first 8 characters: full set 19.0%, length-matched subset 24.5%
+share of total gain in the character-count field: full set 1.2%, length-matched subset 1.0%
+
+=== Length-matched subset (4530 URLs, 2265 per class), one 5-fold split: AUC [95% CI] ===
+pixels, XGBoost: 0.792 [0.779, 0.806]
+URL length, logistic: 0.485 [0.468, 0.502]
+five lexical cues, logistic: 0.689 [0.673, 0.704]
+URL text, character n-grams: 0.984 [0.981, 0.987]
+URL text, first 8 characters only: 0.868 [0.858, 0.878]
+pixels, header + first 8 characters only: 0.814 [0.802, 0.827]
+pixels, all other modules: 0.661 [0.645, 0.677]
+CNN on pixels: 0.751 [0.737, 0.764]
+difference pixels (all) - pixels (header + first 8 characters): -0.022 [-0.032, -0.011], bootstrap p = 0.0005
+difference pixels (all) - pixels (all other modules): +0.131 [+0.115, +0.148], bootstrap p = 0.0005
+difference URL text - pixels: +0.192 [+0.179, +0.204], bootstrap p = 0.0005
+difference CNN - XGBoost pixels: -0.042 [-0.054, -0.030], bootstrap p = 0.0005
+
+=== Encoder shift: trained on the original codes (CNN) or on all five settings (CNN, mixed); AUC mean ± SD over 5 folds ===
+original               CNN 0.912 ± 0.007 | CNN, mixed encoders 0.894 ± 0.007
+other_mask             CNN 0.767 ± 0.018 | CNN, mixed encoders 0.893 ± 0.009
+ecc_M                  CNN 0.598 ± 0.101 | CNN, mixed encoders 0.892 ± 0.009
+https_prefix           CNN 0.821 ± 0.013 | CNN, mixed encoders 0.892 ± 0.013
+auto_version_resized   CNN 0.553 ± 0.121 | CNN, mixed encoders 0.869 ± 0.007
+CNN on the original codes, pooled: 0.912 [0.906, 0.917]; difference CNN - XGBoost: -0.003 [-0.007, +0.000], bootstrap p = 0.0670
+
+=== External set (trained on the reference data; CNN = mean of the five fold models): AUC [95% CI] ===
+pixels XGBoost, as found: 0.569 [0.534, 0.603]
+pixels XGBoost, re-encoded (best case): 0.720 [0.686, 0.749]
+CNN, as found: 0.545 [0.508, 0.580]
+CNN, re-encoded (best case): 0.661 [0.623, 0.694]
+CNN mixed encoders, as found: 0.728 [0.697, 0.759]
+CNN mixed encoders, re-encoded: 0.714 [0.681, 0.746]
+URL text: 0.919 [0.902, 0.936]
+URL length itself (longer = suspicious): 0.826 [0.799, 0.854]
+difference URL text - URL length: +0.093 [+0.062, +0.122], bootstrap p = 0.0005
+
+=== External length-matched subset (386 codes, 193 per class): AUC [95% CI] ===
+pixels XGBoost, as found: 0.437 [0.383, 0.493]
+pixels XGBoost, re-encoded (best case): 0.735 [0.681, 0.785]
+CNN, as found: 0.446 [0.389, 0.504]
+CNN, re-encoded (best case): 0.687 [0.634, 0.739]
+CNN mixed encoders, as found: 0.519 [0.462, 0.579]
+CNN mixed encoders, re-encoded: 0.746 [0.694, 0.795]
+URL text: 0.873 [0.836, 0.905]
+URL length itself (longer = suspicious): 0.500 [0.438, 0.555]
+
+run 2026-12-05 00:36, total 60 min, torch 2.15.0+cu132, xgboost 3.4.1, scikit-learn 1.9.1, opencv 5.0.0

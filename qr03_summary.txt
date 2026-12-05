@@ -1,0 +1,19 @@
+Training: 9795 decoded codes of Trad et al. | External: 1000 PNG images (Mendeley 2025)
+Decoded and grid read: 987 of 1000
+QR versions: {1: 12, 2: 592, 3: 299, 4: 68, 5: 19, 6: 1, 7: 2, 8: 2, 9: 1, 10: 3, 19: 1}
+URL scheme present: 96%
+Overlap with training URLs: 0
+URL length without scheme, by class:
+           count  mean   50%  min    max
+label                                   
+benign     495.0  18.2  18.0  6.0   73.0
+malicious  492.0  35.5  31.0  9.0  252.0
+
+=== External AUC (trained on Trad et al., no tuning on the external set; 95% bootstrap CI) ===
+pixels, as found (grid resized to 69x69): 0.569 [0.534, 0.603]
+pixels, re-encoded like the training data (best case): 0.720 [0.686, 0.749]
+URL length only, rule learned on the training data: 0.393 [0.356, 0.428]
+URL length itself (longer = more suspicious, no training): 0.826 [0.799, 0.854]
+URL text (character n-grams): 0.919 [0.902, 0.936]
+
+run 2026-12-04 22:59, opencv 5.0.0

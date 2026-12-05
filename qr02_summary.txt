@@ -1,0 +1,30 @@
+QR02 on 9795 decoded, unique URLs (phishing 4866, benign 4929)
+Original mask pattern identified for 100.0%; distribution: [6546, 0, 2845, 15, 375, 6, 5, 3]
+  condition original: 9795 URLs encodable
+  condition other_mask: 9795 URLs encodable
+  condition ecc_M: 9627 URLs encodable
+  condition https_prefix: 9787 URLs encodable
+  condition auto_version_resized: 9795 URLs encodable
+  decoding check other_mask: 88.7% of 300 sampled codes decoded exactly
+  decoding check ecc_M: 99.0% of 300 sampled codes decoded exactly
+  decoding check https_prefix: 98.7% of 300 sampled codes decoded exactly
+Shortener links in the data by label (1 = phishing): {1: 40}
+
+=== Pixel model (trained on original images) tested on re-encoded codes: AUC, 5 folds ===
+           condition    n  pixel_auc_original pixel_auc_condition  change
+            original 9795               0.915       0.915 ± 0.008   0.000
+          other_mask 9795               0.915       0.786 ± 0.014  -0.129
+               ecc_M 9627               0.912       0.589 ± 0.084  -0.324
+        https_prefix 9787               0.915       0.803 ± 0.020  -0.112
+auto_version_resized 9795               0.915       0.445 ± 0.046  -0.470
+
+=== URL-text model (character 1-5-grams, logistic regression) ===
+decoded URL text: AUC 0.992 ± 0.002
+with https:// added at test time (scheme stripped, the usual normalisation): 0.992 ± 0.002
+
+=== Evasion: detection rate of phishing at a threshold giving 5% false positives on benign test codes ===
+real phishing codes:            pixels 66.3% | URL text 95.8%
+short links (bit.ly/xxxxxxx):   pixels 87.4% | URL text 100.0%  (shorteners occur only in the phishing class, so both models learned them as a phishing cue)
+look-alike page (www.<word>.com/<word>.html): pixels 0.0% | URL text 0.0%
+
+run 2026-12-04 22:49, qrcode ?, opencv 5.0.0
