@@ -10,13 +10,13 @@ The study audits detectors that classify QR codes as phishing or benign from the
 
 | Path | What it holds |
 | --- | --- |
-| `notebooks/QR01_audit_length_baselines.ipynb` | Decoding and exact re-encoding of the reference codes, URL-length baselines, length-matched subset, lexical cues |
-| `notebooks/QR02_encoder_shift_evasion.ipynb` | URL-text model, re-encoding of the test URLs under four encoder settings, evasion test |
-| `notebooks/QR03_external_test_2025.ipynb` | Test on the independent 2025 Mendeley dataset, with bootstrap confidence intervals |
-| `notebooks/QR04_cnn_mechanism_confidence.ipynb` | Confidence intervals and paired comparisons, module-to-codeword map and occlusion test, CNN (plain and mixed-encoder), external length-matched subset |
-| `results/` | The summary file written by each notebook; every number in the paper can be checked against these |
-| `data/decoded_urls.csv` | Index, label (1 = phishing) and decoded URL of each of the 9,987 reference codes; empty URL = not decodable |
-| `figures/make_figures.py` | Draws Figures 1 to 4 from the notebook outputs |
+| `QR01_audit_length_baselines.ipynb` | Decoding and exact re-encoding of the reference codes, URL-length baselines, length-matched subset, lexical cues |
+| `QR02_encoder_shift_evasion.ipynb` | URL-text model, re-encoding of the test URLs under four encoder settings, evasion test |
+| `QR03_external_test_2025.ipynb` | Test on the independent 2025 Mendeley dataset, with bootstrap confidence intervals |
+| `QR04_cnn_mechanism_confidence.ipynb` | Confidence intervals and paired comparisons, module-to-codeword map and occlusion test, CNN (plain and mixed-encoder), external length-matched subset |
+| `qr01_summary.txt` to `qr04_summary.txt` | The summary file written by each notebook; every number in the paper can be checked against these |
+| `decoded_urls.csv` | Index, label (1 = phishing) and decoded URL of each of the 9,987 reference codes; empty URL = not decodable |
+| `make_figures.py` | Draws Figures 1 to 4 from the notebook outputs |
 
 ## Data
 
@@ -36,7 +36,7 @@ Everything runs on a CPU; no GPU is needed.
 ## Safety notes
 
 * The reference arrays are distributed as Python pickle files, which can execute code when loaded. The notebooks read them with a restricted unpickler that accepts NumPy arrays only.
-* `data/decoded_urls.csv` contains real phishing URLs. They are provided as text for research only. Do not open them in a browser.
+* `decoded_urls.csv` contains real phishing URLs. They are provided as text for research only. Do not open them in a browser.
 * Archives are extracted with checks that reject absolute paths and path traversal.
 
 ## Licence
